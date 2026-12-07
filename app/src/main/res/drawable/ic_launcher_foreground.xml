@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A light keyboard on the adaptive icon's 108 x 108 canvas (safe zone = centre 66). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFD1D4DA"
+        android:pathData="M31,36h46a6,6 0,0 1,6 6v24a6,6 0,0 1,-6 6h-46a6,6 0,0 1,-6 -6v-24a6,6 0,0 1,6 -6z" />
+    <!-- Top row of keys -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M31,41h6v6h-6zM40,41h6v6h-6zM49,41h6v6h-6zM58,41h6v6h-6zM67,41h10v6h-10z" />
+    <!-- Middle row -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M34,50h6v6h-6zM43,50h6v6h-6zM52,50h6v6h-6zM61,50h6v6h-6z" />
+    <path
+        android:fillColor="#FF007AFF"
+        android:pathData="M70,50h7v6h-7z" />
+    <!-- Bottom row: function keys and the space bar -->
+    <path
+        android:fillColor="#FFABAFBA"
+        android:pathData="M31,59h8v7h-8zM69,59h8v7h-8z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M42,59h24v7h-24z" />
+</vector>

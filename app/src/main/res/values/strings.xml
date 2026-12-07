@@ -1,4 +1,39 @@
 <resources>
     <string name="app_name">LunaBoard</string>
-    <string name="hello">Hello, LunaBoard!</string>
+
+    <string name="settings_subtitle">An iPad-style keyboard for Android</string>
+    <string name="settings_on">On</string>
+    <string name="settings_off">Off</string>
+
+    <string name="section_setup">Set up</string>
+    <string name="setup_enable">Turn on LunaBoard</string>
+    <string name="setup_select">Switch to LunaBoard</string>
+    <string name="setup_selected">Selected</string>
+    <string name="setup_not_selected">Not selected</string>
+    <string name="setup_footer">Turn LunaBoard on in system settings, then pick it as your keyboard. Android shows a warning for every third-party keyboard; LunaBoard has no internet permission and keeps what you type on the device.</string>
+
+    <string name="section_try">Try it</string>
+    <string name="try_hint">Tap here and type</string>
+
+    <string name="section_languages">Languages</string>
+    <string name="languages_footer">Tap the globe key to move between the languages turned on here; the space bar shows the current one. Hold the globe key to switch to another keyboard app. Word suggestions are available for English, Spanish, French and German.</string>
+
+    <string name="section_typing">Typing</string>
+    <string name="pref_auto_capitalize">Auto-Capitalization</string>
+    <string name="pref_auto_correct">Auto-Correction</string>
+    <string name="pref_predictive">Predictive Text</string>
+    <string name="pref_double_space">“.” Shortcut</string>
+    <string name="pref_flicks">Key Flicks</string>
+    <string name="typing_footer">Double-tapping the space bar inserts a full stop followed by a space. With Key Flicks, swipe down on a key to type the grey symbol above the letter.</string>
+
+    <string name="section_feedback">Feedback</string>
+    <string name="pref_sound">Keyboard Clicks</string>
+    <string name="pref_haptics">Haptic Feedback</string>
+
+    <string name="section_appearance">Appearance</string>
+    <string name="theme_system">Automatic</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+
+    <string name="about_footer">LunaBoard %1$s · A companion to the Luna launcher</string>
 </resources>

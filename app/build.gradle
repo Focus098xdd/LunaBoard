@@ -3,13 +3,13 @@ plugins {
 }
 
 android {
-    namespace 'com.lunaboard.app'
+    namespace 'io.github.focus098xdd.lunaboard'
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId "com.lunaboard.app"
+        applicationId "io.github.focus098xdd.lunaboard"
         minSdk 24
         targetSdk 37
         versionCode 1
@@ -28,9 +28,13 @@ android {
         sourceCompatibility JavaVersion.VERSION_11
         targetCompatibility JavaVersion.VERSION_11
     }
+
+    testOptions {
+        // JVM unit tests load classes that touch Android stubs.
+        unitTests.returnDefaultValues = true
+    }
 }
 
 dependencies {
-    implementation 'androidx.appcompat:appcompat:1.8.0'
-    implementation 'com.google.android.material:material:1.14.0'
+    testImplementation 'junit:junit:4.13.2'
 }
