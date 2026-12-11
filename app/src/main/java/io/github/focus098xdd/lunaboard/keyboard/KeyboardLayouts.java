@@ -103,7 +103,7 @@ public final class KeyboardLayouts {
         rows.add(row(0.5f, characters("@#$&*()'\"", null),
                 Key.function(Key.Type.RETURN, "return", 2f)));
         rows.add(row(0f, Collections.singletonList(Key.function(Key.Type.SYMBOLS, "#+=", 1f)),
-                weightedCharacters("%-+=;:!?.,", 0.9f),
+                weightedCharacters("%-+=/;:!?.,", 9f / 11f),
                 Key.function(Key.Type.SYMBOLS, "#+=", 1.5f)));
         rows.add(bottomRow(units, Key.Type.LETTERS, "ABC"));
         return new Layout(units, rows);
