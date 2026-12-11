@@ -54,6 +54,46 @@ public final class KeyboardLayouts {
         }
     }
 
+    /** Phone letter layout: centre the first two rows and use a backspace key beside the bottom row. */
+    public static Layout phoneLetters(Language language) {
+        Layout source = letters(language);
+        if (source.rows.size() != 4) return source;
+
+        List<Row> rows = new ArrayList<>();
+        List<Key> top = new ArrayList<>(source.rows.get(0).keys);
+        if (!top.isEmpty() && top.get(top.size() - 1).type == Key.Type.DELETE) {
+            top.remove(top.size() - 1);
+        }
+        rows.add(new Row((source.units - top.size()) / 2f, top));
+
+        List<Key> home = new ArrayList<>(source.rows.get(1).keys);
+        if (!home.isEmpty() && home.get(home.size() - 1).type == Key.Type.RETURN) {
+            home.remove(home.size() - 1);
+        }
+        rows.add(new Row((source.units - home.size()) / 2f, home));
+
+        List<Key> bottom = new ArrayList<>();
+        for (Key key : source.rows.get(2).keys) {
+            if (key.type == Key.Type.CHARACTER && (key.label.equals(",") || key.label.equals("."))) continue;
+            if (key.type == Key.Type.SHIFT && key == source.rows.get(2).keys.get(source.rows.get(2).keys.size() - 1)) {
+                bottom.add(Key.function(Key.Type.DELETE, "", key.weight));
+            } else if (key.type == Key.Type.CHARACTER) {
+                bottom.add(key.withWeight(key.weight + 1f / Math.max(1, countCharacters(source.rows.get(2).keys) - 2)));
+            } else {
+                bottom.add(key);
+            }
+        }
+        rows.add(new Row(0.5f, bottom));
+        List<Key> bottomRow = new ArrayList<>();
+        bottomRow.add(Key.function(Key.Type.NUMBERS, ".?123", 1.5f));
+        bottomRow.add(Key.function(Key.Type.GLOBE, "", 1f));
+        bottomRow.add(Key.function(Key.Type.EMOJI, "", 1f));
+        bottomRow.add(Key.function(Key.Type.SPACE, "", source.units - 6.5f));
+        bottomRow.add(Key.function(Key.Type.RETURN, "return", 3f));
+        rows.add(new Row(0f, bottomRow));
+        return new Layout(source.units, rows);
+    }
+
     /** Digits and common punctuation (the ".?123" layout). */
     public static Layout numbers() {
         float units = 11.5f;
@@ -63,7 +103,7 @@ public final class KeyboardLayouts {
         rows.add(row(0.5f, characters("@#$&*()'\"", null),
                 Key.function(Key.Type.RETURN, "return", 2f)));
         rows.add(row(0f, Collections.singletonList(Key.function(Key.Type.SYMBOLS, "#+=", 1f)),
-                characters("%-+=/;:!?", null),
+                weightedCharacters("%-+=;:!?.,", 0.9f),
                 Key.function(Key.Type.SYMBOLS, "#+=", 1.5f)));
         rows.add(bottomRow(units, Key.Type.LETTERS, "ABC"));
         return new Layout(units, rows);
@@ -167,6 +207,20 @@ public final class KeyboardLayouts {
             keys.add(Key.character(String.valueOf(labels.charAt(i)), flick));
         }
         return keys;
+    }
+
+    private static List<Key> weightedCharacters(String labels, float weight) {
+        List<Key> keys = new ArrayList<>();
+        for (int i = 0; i < labels.length(); i++) {
+            keys.add(Key.character(String.valueOf(labels.charAt(i)), null, weight));
+        }
+        return keys;
+    }
+
+    private static int countCharacters(List<Key> keys) {
+        int count = 0;
+        for (Key key : keys) if (key.type == Key.Type.CHARACTER) count++;
+        return count;
     }
 
     /** One key per character of {@code labels}, typing the matching {@code shifted} character under shift. */

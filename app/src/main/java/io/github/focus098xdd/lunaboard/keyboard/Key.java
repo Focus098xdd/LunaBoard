@@ -63,4 +63,9 @@ public final class Key {
     float height() {
         return bottom - top;
     }
+
+    /** Copies this key with a different layout width. */
+    Key withWeight(float weight) {
+        return new Key(type, label, shifted, flick, weight);
+    }
 }

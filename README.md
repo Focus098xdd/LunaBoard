@@ -22,10 +22,11 @@ LunaBoard is the keyboard companion to [Luna](https://github.com/Focus098xdd/Lun
 | Feature | Status | What it does |
 |---|---|---|
 | **iPad layout** | 🟢 Works | Letters, `.?123` and `#+=` layouts with the iPad's key sizes, wide return and two shift keys |
+| **Phone layout** | 🟢 Works | Centered letter rows, a dedicated backspace key, blue return key, taller keys and room above the navigation bar |
 | **Key flicks** | 🟢 Works | Swipe down on a key to type the grey symbol above it |
 | **Accents** | 🟢 Works | Hold a key (e, a, o, n…) and slide to an accented letter |
 | **Languages** | 🟢 Works | English, Thai (Kedmanee), Spanish, French (AZERTY) and German (QWERTZ); choose them in the app, switch with the globe key |
-| **Shortcut bar** | 🟢 Works | Three word suggestions, plus undo, redo and paste on tablets |
+| **Shortcut bar** | 🟢 Works | Three word suggestions, plus undo, redo and paste on phones and tablets |
 | **Predictive text** | 🟡 Basic | Completes words from a built-in list of common words and learns the ones you keep typing. No next-word prediction, and none for Thai |
 | **Auto-correction** | 🟡 Basic | English only: fixes common slips such as `dont` → `don't` and `i` → `I` |
 | **Auto-capitalization** | 🟢 Works | Capitalises sentences where the text field asks for it; double-tap shift for caps lock |
@@ -61,6 +62,7 @@ LunaBoard is the keyboard companion to [Luna](https://github.com/Focus098xdd/Lun
 | Lock caps | Double-tap shift |
 | Move the cursor | Drag left or right on the space bar |
 | Delete faster | Hold delete |
+| Undo, redo or paste | Tap the matching shortcut at the left of the suggestion bar |
 
 ## 🛠️ Building
 

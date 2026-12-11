@@ -107,6 +107,28 @@ public final class KeyIcons {
         canvas.restore();
     }
 
+    /** The corner-down-right return arrow used on the phone key. */
+    public static void enter(Canvas canvas, float cx, float cy, float h, Paint paint) {
+        float previousStroke = paint.getStrokeWidth();
+        paint.setStrokeWidth(2f);
+        canvas.save();
+        float scale = h * 2f / 24f;
+        canvas.translate(cx - h, cy - h);
+        canvas.scale(scale, scale);
+        PATH.rewind();
+        PATH.moveTo(6f, 6f);
+        PATH.lineTo(6f, 12f);
+        OVAL.set(6f, 9f, 12f, 15f);
+        PATH.arcTo(OVAL, 180f, -90f);
+        PATH.lineTo(19f, 15f);
+        PATH.lineTo(15f, 11f);
+        PATH.moveTo(15f, 19f);
+        PATH.lineTo(19f, 15f);
+        canvas.drawPath(PATH, paint);
+        canvas.restore();
+        paint.setStrokeWidth(previousStroke);
+    }
+
     /** A clipboard (paste). */
     public static void paste(Canvas canvas, float cx, float cy, float h, Paint paint) {
         float radius = h * 0.15f;

@@ -9,6 +9,7 @@ import android.text.InputType;
 import android.view.HapticFeedbackConstants;
 import android.view.KeyEvent;
 import android.view.View;
+import android.view.WindowInsets;
 import android.view.Window;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputConnection;
@@ -88,6 +89,14 @@ public final class LunaBoardService extends InputMethodService
         root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setClipChildren(false);
+        root.setOnApplyWindowInsetsListener((view, insets) -> {
+            int bottomInset = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
+                    ? insets.getInsets(WindowInsets.Type.navigationBars()).bottom
+                    : insets.getSystemWindowInsetBottom();
+            int extraSpace = Math.round(20f * getResources().getDisplayMetrics().density);
+            view.setPadding(0, 0, 0, bottomInset + extraSpace);
+            return insets;
+        });
         root.addView(bar, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
         root.addView(body, new LinearLayout.LayoutParams(

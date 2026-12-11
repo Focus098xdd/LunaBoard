@@ -128,7 +128,10 @@ public final class KeyboardView extends View {
     /** Shows the letters, numbers or symbols layout. */
     public void setMode(Mode mode) {
         this.mode = mode;
-        layout = mode == Mode.LETTERS ? KeyboardLayouts.letters(language)
+        boolean phone = getResources().getDisplayMetrics().widthPixels
+                / getResources().getDisplayMetrics().density < 600f;
+        layout = mode == Mode.LETTERS
+                ? (phone ? KeyboardLayouts.phoneLetters(language) : KeyboardLayouts.letters(language))
                 : mode == Mode.NUMBERS ? KeyboardLayouts.numbers() : KeyboardLayouts.symbols();
         cancelTouches();
         requestLayout();
@@ -177,15 +180,19 @@ public final class KeyboardView extends View {
         overflowTop = pixels;
     }
 
-    /** Full width; rows sized from the width, the whole keyboard capped at about half the screen. */
+    /** Full width; phone keys use a little more vertical room, while tablet sizing stays compact. */
     @Override protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
         int width = MeasureSpec.getSize(widthMeasureSpec);
         DisplayMetrics metrics = getResources().getDisplayMetrics();
         int count = layout.rows.size();
         float unit = width / layout.units;
-        float wanted = clamp(unit * 0.74f, 46f * density, 74f * density);
-        float most = (metrics.heightPixels * 0.5f - 48f * density) / count;
-        rowHeight = Math.max(38f * density, Math.min(wanted, most));
+        boolean phone = metrics.widthPixels / metrics.density < 600f;
+        float wanted = clamp(unit * (phone ? 0.90f : 0.74f),
+                (phone ? 56f : 46f) * density, (phone ? 72f : 74f) * density);
+        float screenShare = phone ? 0.68f : 0.50f;
+        float most = (metrics.heightPixels * screenShare - 48f * density) / count;
+        rowHeight = Math.max((phone ? 44f : 38f) * density, Math.min(wanted, most));
+        if (phone) rowHeight += 80f / count;
         gap = clamp(unit * 0.11f, 4f * density, 12f * density);
         radius = clamp(rowHeight * 0.11f, 4f * density, 8f * density);
         setMeasuredDimension(width, Math.round(rowHeight * count + gap));
@@ -201,11 +208,27 @@ public final class KeyboardView extends View {
         if (getWidth() == 0) return;
         float cell = (getWidth() - gap) / layout.units;
         float half = gap / 2f;
+        DisplayMetrics metrics = getResources().getDisplayMetrics();
+        boolean phone = metrics.widthPixels / metrics.density < 600f;
         float y = half;
         for (KeyboardLayouts.Row row : layout.rows) {
+            float flexibleWeight = 0f;
+            float reclaimed = 0f;
+            for (Key key : row.keys) {
+                if (key.type == Key.Type.CHARACTER || key.type == Key.Type.SPACE) flexibleWeight += key.weight;
+                else if (phone && key.type == Key.Type.DELETE) reclaimed += Math.min(0.25f, key.weight - 1f);
+                else if (phone && key.type == Key.Type.RETURN) reclaimed += Math.min(0.5f, key.weight - 1.25f);
+            }
             float x = half + row.inset * cell;
             for (Key key : row.keys) {
-                float width = key.weight * cell;
+                float weight = key.weight;
+                if (phone && key.type == Key.Type.DELETE) weight -= Math.min(0.25f, weight - 1f);
+                else if (phone && key.type == Key.Type.RETURN) weight -= Math.min(0.5f, weight - 1.25f);
+                else if (phone && (key.type == Key.Type.CHARACTER || key.type == Key.Type.SPACE)
+                        && flexibleWeight > 0f) {
+                    weight += reclaimed * key.weight / flexibleWeight;
+                }
+                float width = weight * cell;
                 key.setBounds(x + half, y + half, x + width - half, y + rowHeight - half);
                 x += width;
             }
@@ -243,7 +266,9 @@ public final class KeyboardView extends View {
         int body = plain ? (pressed ? theme.keyPressed : theme.key)
                 : (pressed ? theme.functionPressed : theme.function);
         int ink = theme.text;
-        if (key.type == Key.Type.RETURN && returnAccent) {
+        boolean phone = getResources().getDisplayMetrics().widthPixels
+                / getResources().getDisplayMetrics().density < 600f;
+        if (key.type == Key.Type.RETURN && (returnAccent || phone)) {
             body = pressed ? theme.accentPressed : theme.accent;
             ink = theme.accentText;
         } else if (key.type == Key.Type.SHIFT && shift != SHIFT_OFF && mode == Mode.LETTERS) {
@@ -278,6 +303,10 @@ public final class KeyboardView extends View {
             case HIDE:
                 KeyIcons.hide(canvas, cx, cy, h, icon);
                 break;
+            case RETURN:
+                if (phone) KeyIcons.enter(canvas, cx, cy, h, icon);
+                else drawReturnLabel(canvas, key, ink, cx, cy);
+                break;
             case SPACE:
                 if (spaceLabel.isEmpty()) break;
                 text.setColor(theme.flickText);
@@ -291,6 +320,13 @@ public final class KeyboardView extends View {
                 drawText(canvas, label, cx, cy);
                 break;
         }
+    }
+
+    private void drawReturnLabel(Canvas canvas, Key key, int ink, float cx, float cy) {
+        String label = returnLabel;
+        text.setColor(ink);
+        text.setTextSize(Math.min(rowHeight * 0.27f, key.width() * 1.5f / Math.max(3, label.length())));
+        drawText(canvas, label, cx, cy);
     }
 
     /** Draws a character key: the letter, with its grey flick symbol above sliding in as it's pulled. */

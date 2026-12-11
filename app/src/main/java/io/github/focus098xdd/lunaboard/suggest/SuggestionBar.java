@@ -37,9 +37,9 @@ public final class SuggestionBar extends View {
     private static final int SLOTS = 3;
     private static final int TOOLS = 3;
     private static final float HEIGHT_DP = 44f;
-    private static final float TOOL_DP = 52f;
-    /** Narrower than this, the shortcut buttons are left out. */
-    private static final float TOOLS_MIN_WIDTH_DP = 600f;
+    private static final float TOOL_DP = 40f;
+    /** Leave a small minimum width for suggestions beside the shortcut buttons. */
+    private static final float TOOLS_MIN_WIDTH_DP = 320f;
 
     private final float density;
     private final TextPaint text = new TextPaint(Paint.ANTI_ALIAS_FLAG);
@@ -123,7 +123,7 @@ public final class SuggestionBar extends View {
 
         if (words.isEmpty()) return;
         float start = slotsStart();
-        float slot = (getWidth() - 2f * start) / SLOTS;
+        float slot = (getWidth() - start) / SLOTS;
         text.setColor(theme.text);
         fill.setColor(theme.divider);
         for (int i = 0; i < SLOTS; i++) {
@@ -175,18 +175,18 @@ public final class SuggestionBar extends View {
     private int regionAt(float x) {
         if (hasTools() && x < TOOLS * TOOL_DP * density) return (int) (x / (TOOL_DP * density));
         float start = slotsStart();
-        float slot = (getWidth() - 2f * start) / SLOTS;
+        float slot = (getWidth() - start) / SLOTS;
         if (x < start || x >= getWidth() - start) return -1;
         int index = (int) ((x - start) / slot);
         return index < words.size() ? 100 + index : -1;
     }
 
-    /** True on screens wide enough for the shortcut buttons. */
+    /** True on screens wide enough to show shortcut buttons and useful suggestion slots. */
     private boolean hasTools() {
         return getWidth() >= TOOLS_MIN_WIDTH_DP * density;
     }
 
-    /** Where the suggestion slots begin; the same space is kept free on the right so they stay centred. */
+    /** Where the suggestion slots begin, after the shortcut buttons when they fit. */
     private float slotsStart() {
         return hasTools() ? TOOLS * TOOL_DP * density : 0f;
     }
